@@ -56,3 +56,26 @@ function removerLivro(indice: number) : void {
 
     removerLivro(5);
     exibirBiblioteca();
+
+    function buscarPorTitulo (termo: string): number [] {
+        const resultados: number[] = [];
+        titulos.forEach((titulo, i) => {
+            if (titulo.toLowerCase(). includes(termo.toLowerCase())) { //toLowerCase serve pra busca não diferenciar maiúsculas de minúsculas
+                resultados.push(i);
+            }
+        });
+        return resultados;
+    }
+
+    function listarPorAutor(autor:string): string[] {
+        return titulos
+        .filter((_, i) => autores[i] === autor)
+        .map((titulo, _) => titulo);
+    }
+
+    console.log('\n=== BUSCA POR TÍTULO ===');
+    const indices = buscarPorTitulo('o');
+    console.log('Livros com "o" no título:', indices.map(i => titulos[i]));
+
+    console.log('\n=== LIVROS POR AUTOR ===');
+    console.log('Tolkien:', listarPorAutor('J.R.R. Tolkien'));
