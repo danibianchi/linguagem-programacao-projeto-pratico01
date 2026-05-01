@@ -22,3 +22,37 @@ function exibirBiblioteca(): void {
 }
 
 exibirBiblioteca();
+
+function adicionarLivro(titulo: string, autor: string, ano: number, numPaginas: number) : void {
+    //valida antes de adicionar
+    if (ano <= 0 || numPaginas <= 0) {
+        console.log ('Ano e número de páginas devem ser maiores que zero. Livro não adicionado.');
+        return;
+    }
+    
+    titulos.push(titulo);
+    autores.push(autor);
+    anos.push(ano);
+    paginas.push(numPaginas);
+    lido.push(false);
+    avaliacoes.push(0);
+    console.log(`Livro "${titulo}" adicionado à biblioteca.`);
+}
+
+function removerLivro(indice: number) : void {
+    if (indice < 0 || indice >= titulos.length) {
+        console.log('Índice inválido. Nenhum livro removido.');
+        return;
+    }
+    titulos.splice(indice, 1);
+    autores.splice(indice, 1);
+    anos.splice(indice, 1);
+    paginas.splice(indice, 1);
+    lido.splice(indice, 1);
+    avaliacoes.splice(indice, 1);
+}
+    adicionarLivro('O Senhor dos Anéis', 'J.R.R. Tolkien', 1954, 1178);
+    exibirBiblioteca();
+
+    removerLivro(5);
+    exibirBiblioteca();
