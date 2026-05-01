@@ -146,3 +146,22 @@ function removerLivro(indice: number) : void {
     console.log(`Média das avaliações: ${mediaAvaliacoes().toFixed(2)}`);
     console.log('Livro melhor avaliado:', livroMaiorAvaliacao());
     console.log('Total de páginas lidas:', totalPaginasLidas());
+
+    function exibirPorDecada(): void {
+    console.log('\n=== POR DÉCADA ===');
+
+    // pega todas as décadas sem repetição
+    const decadas = anos
+    .map(ano => Math.floor(ano / 10) * 10)
+    .filter((decada, i, arr) => arr.indexOf(decada) === i) // remove duplicatas
+    .sort((a, b) => a - b); // ordena do menor pro maior
+
+    decadas.forEach(decada => {
+    const livrosDaDecada = titulos
+      .filter((_, i) => Math.floor(anos[i] / 10) * 10 === decada)
+      .join(', ');
+    console.log(`${decada}s: ${livrosDaDecada}`);
+  });
+}   
+
+exibirPorDecada();
