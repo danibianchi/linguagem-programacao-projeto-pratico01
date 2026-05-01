@@ -79,3 +79,70 @@ function removerLivro(indice: number) : void {
 
     console.log('\n=== LIVROS POR AUTOR ===');
     console.log('Tolkien:', listarPorAutor('J.R.R. Tolkien'));
+
+    function marcarComoLido (indice: number, avaliacao: number): void {
+        if (indice < 0 || indice >= titulos.length) {
+            console.log('Índice inválido. Nenhum livro atualizado.');
+            return;
+        }
+
+        if (avaliacao < 1 || avaliacao > 5) {
+            console.log('Avaliação deve ser entre 1 e 5. Nenhum livro atualizado.');
+            return;
+        }   
+
+        lido[indice] = true;
+        avaliacoes[indice] = avaliacao;
+        console.log(`Livro "${titulos[indice]}" marcado como lido com avaliação ${avaliacao}/5.`);
+    }
+
+    function listarLidos(): string[] {
+        return titulos.filter((_, i) => lido[i]).map((titulo) => titulo);
+}
+
+    function listarPendentes(): string[] {
+        return titulos.filter((_, i) => !lido[i]).map((titulo) => titulo);
+}
+    console.log('\n=== STATUS DE LEITURA ===');
+    marcarComoLido(2, 4); // marca "1984" como lido com nota 4
+    console.log('Lidos:', listarLidos());
+    console.log('Pendentes:', listarPendentes());
+
+    function totalLivros(): number {
+        return titulos.length; // length retorna o número de elementos no array
+    }
+
+    function totalLidos(): number {
+        return lido.filter(l => l === true).length; // filtra os livros lidos e conta quantos são   
+    }
+
+    function percentualLidos() : number {
+        return (totalLidos() / totalLivros()) * 100; // calcula o percentual de livros lidos
+    }
+
+    function mediaAvaliacoes(): number {
+        const somaAvaliacoes = avaliacoes
+        .filter ((_, i) => lido[i]) // considera apenas livros lidos
+        .reduce((acc, nota) => acc + nota, 0); // soma as avaliações dos livros lidos
+        return somaAvaliacoes / totalLidos(); // calcula a média de avaliações dos livros lidos
+    }
+
+    function livroMaiorAvaliacao(): string {
+        const indice = avaliacoes.reduce((melhorIdx, nota, i) => {
+            return nota > avaliacoes[melhorIdx] ? i : melhorIdx; // encontra o índice do livro com a maior avaliação
+        }, 0);
+        return titulos[indice]; // retorna o título do livro com a maior avaliação
+    }
+
+    function totalPaginasLidas(): number {
+        return paginas
+        .filter((_, i) => lido[i]) // considera apenas livros lidos
+        .reduce((acc, pag) => acc + pag, 0); // soma o número de páginas dos livros lidos
+    }   
+
+    console.log('\n=== ESTATÍSTICAS ===');
+    console.log('Livros lidos:', totalLidos());
+    console.log(`Percentual lidos: ${percentualLidos().toFixed(2)}%`);
+    console.log(`Média das avaliações: ${mediaAvaliacoes().toFixed(2)}`);
+    console.log('Livro melhor avaliado:', livroMaiorAvaliacao());
+    console.log('Total de páginas lidas:', totalPaginasLidas());
