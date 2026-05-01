@@ -1,7 +1,8 @@
 # 📚 Gerenciador de Biblioteca Pessoal
 
-**Aluna:** Daniela Bianchi  
-**Disciplina:** Linguagem de Programação — FATEC  
+**Aluna:** Daniela VanessaBianchi  
+**Disciplina:** Linguagem de Programação
+**Professor:** Felipe Espírito Santo
 **Fatec Indaiatuba**
 
 ***
